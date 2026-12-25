@@ -88,7 +88,7 @@ Maven does not need to be installed — the project ships with the Maven Wrapper
 docker compose up -d
 ```
 
-This starts a `postgres:15-alpine` container named `ecommerce-postgres` with database `order_db`, exposed on **host port 5434** (chosen to avoid clashing with a locally installed PostgreSQL on 5432/5433). Data persists in the `postgres_data` volume.
+This starts a `postgres:15-alpine` container named `ecommerce-postgres` with database `order_db`, exposed on **host port 5434** (chosen to avoid clashing with a locally installed PostgreSQL on 5432-5434). Data persists in the `postgres_data` volume.
 
 To reset the database completely:
 
@@ -114,7 +114,7 @@ Connection settings live in `src/main/resources/application.properties` and matc
 
 | Property | Value |
 |---|---|
-| `spring.datasource.url` | `jdbc:postgresql://localhost:5434/order_db` |
+| `spring.datasource.url` | `jdbc:postgresql://localhost:5435/order_db` |
 | `spring.datasource.username` | `postgres` |
 | `spring.datasource.password` | `password123` (local development only) |
 | `spring.jpa.hibernate.ddl-auto` | `update` |
